@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crm-multi-tenant-rag
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: llama3.2
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        table-name: vector_store
+        dimension: 768
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+
+app:
+  rag:
+    similarity-threshold: 0.70
+    top-k: 3
+
+logging:
+  level:
+    com.rikkei.retail.crm: DEBUG
+    org.springframework.ai: INFO
